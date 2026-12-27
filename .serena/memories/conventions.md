@@ -1,6 +1,6 @@
 # Conventions
 
-Section markup pattern, copy style and sync rules: see `CLAUDE.md`.
+Section markup pattern, skill-tile icons and colours, copy style and sync rules: see `CLAUDE.md`.
 
 ## CSS
 - BEM-like names: `block__element`, `block--modifier`; state classes `is-active`, `is-done`, `is-open`, `is-visible`.
