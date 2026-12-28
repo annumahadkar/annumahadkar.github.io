@@ -6,7 +6,7 @@ Static single-page portfolio on GitHub Pages; no build. `CLAUDE.md` (repo root; 
 - Push to `master` = deploy; every committed file is public, including tool config and these memories. Never `git add .`; check staged files for personal data and strays.
 - Live code is only `index.html`, `assets/css/style.css`, `assets/js/main.js`. `projects/`, `temp.html`, `assets/vendor/` are dead template leftovers.
 - JS is enhancement only, except `.reveal`: sections below the hero stay invisible without JS (unless reduced motion).
-- Facts about roles, dates, skills and education live in three places: `index.html`, `_cv/cv-unslop.html` (printed, then copied to the CV PDF; never edit the PDF) and the Word CV. Change all three; if they disagree, ask which is right.
+- Facts about roles, dates, skills and education live in four places: `index.html`, `_cv/cv-unslop.html` (printed, then copied to the CV PDF; never edit the PDF), `_cv/cv-hairline.html` and the Word CV. Change all four; if they disagree, ask which is right.
 
 ## Further memories
 - Languages, runtime dependencies, Serena language-server coverage: `mem:tech_stack`
