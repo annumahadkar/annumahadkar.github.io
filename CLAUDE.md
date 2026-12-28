@@ -25,9 +25,10 @@ Checks: `node --check assets/js/main.js`, then look at desktop, 1024px (the topb
 
 ## CV
 
-- `assets/Antra_Mahadkar_CV.pdf` is printed from `_cv/cv.html` (with `_cv/photo.jpg`). Edit that source and print it over the PDF with the command in its top comment; never edit the PDF. Keep it to two pages.
-- `assets/Antra_Mahadkar_CV.docx` is a separate Word copy with the same text. Nothing links to it and it doesn't feed the PDF, so change both. How it is built and checked: `.serena/memories/cv.md`.
-- GitHub Pages doesn't publish folders starting with `_`, so `_cv/` isn't on the live site.
+- `assets/Antra_Mahadkar_CV.pdf` is a copy of `_cv/cv-unslop.pdf`, printed from `_cv/cv-unslop.html`. Edit that source, print it and copy the PDF over; never edit the PDF. Keep it to two pages.
+- `assets/Antra_Mahadkar_CV.docx` is a separate Word copy with the same text. Nothing links to it and it doesn't feed the PDF, so change both.
+- The print command, and how to edit and check the Word copy: `.serena/memories/cv.md`.
+- `_cv/` is git-ignored: it isn't on the live site, a fresh clone doesn't have it and git can't restore it. If it's missing, ask for it. It also holds the previous main CV (`cv.*`) and two other designs (`cv-hairline.*`, `cv-one-page.*`); don't delete them.
 
 ## Legacy and unused files (from the old BootstrapMade "Personal" template)
 
@@ -42,8 +43,8 @@ Nothing in `index.html` links to these. Don't edit them as if they were live:
 - **Navigation** exists in three places: the topbar `#topnav` (`li[data-target]`), the mobile `#drawer` links (`data-drawer-link`, which closes the drawer on click) and the `.rail` list at the end of `index.html`. The rail is `display: none` at every width, but don't treat it as dead: scroll-spy takes its section order from `.rail__item` whenever those exist, so a section missing there is never highlighted in the topbar.
 - **Section numbers** are hardcoded in each `.section__eyebrow` ("01 — About" to "06 — Contact"; the hero has none). Renumber when adding or moving a section.
 - **Topbar height** is the `--topbar-h` token. The JS reads it with `parseInt`, so keep it a plain `px` value.
-- **CV path** is hardcoded in several links in `index.html` and twice in `main.js`. Print the new PDF over the old one rather than renaming it.
-- **New job or skill**: update the Experience card, skill tiles, About copy and metadata in `index.html`, then both CV files. If the site and a CV disagree on a fact, ask which is right.
+- **CV path** is hardcoded in several links in `index.html` and twice in `main.js`. Copy the new PDF over the old one rather than renaming it.
+- **New job or skill**: update the Experience card, skill tiles, About copy and metadata in `index.html`, then the main CV and its Word copy. If the site and a CV disagree on a fact, ask which is right.
 - **Role text**: the rotating roles are the `roles` array in `main.js`; the `#typed` span in `index.html` holds the first one as the initial text.
 - **Metadata**: when content changes, also update the `<meta>`/OG/Twitter tags and the JSON-LD `Person` block in `<head>`.
 - **`AGENTS.md`** is a symlink to `CLAUDE.md`. Edit `CLAUDE.md` only.
@@ -55,4 +56,4 @@ Nothing in `index.html` links to these. Don't edit them as if they were live:
 - Skill tiles are `.tile` items with an inline SVG; an inline `--c` sets the per-tile brand colour. Take new icons from Simple Icons (CC0) with `viewBox="-2 -2 28 28"` to match the others' size, and lighten dark brand colours (MariaDB's official `#003545` is almost invisible here).
 - Reveal and anchor-scroll animations respect `prefers-reduced-motion` (the typed rotator does not yet); do the same for new motion.
 - Copy style: conversational, mostly lowercase headings ("the toolkit.", "let's talk quality.").
-- Commits: stage files by name, never `git add .`, and open a CV file before staging it, because everything committed is public.
+- Commits: author them as Antra Patel, with the email from `git log` (no git identity is set on this computer). Stage files by name, never `git add .`, and open a CV file before staging it, because everything committed is public.
