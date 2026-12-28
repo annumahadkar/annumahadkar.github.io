@@ -28,7 +28,7 @@ Checks: `node --check assets/js/main.js`, then look at desktop, 1024px (the topb
 - `assets/Antra_Mahadkar_CV.pdf` is a copy of `_cv/cv-unslop.pdf`, printed from `_cv/cv-unslop.html`. Edit that source, print it and copy the PDF over; never edit the PDF. Keep it to two pages.
 - `assets/Antra_Mahadkar_CV.docx` is a separate Word copy with the same text. Nothing links to it and it doesn't feed the PDF, so change both.
 - The print command, and how to edit and check the Word copy: `.serena/memories/cv.md`.
-- `_cv/` is git-ignored: it isn't on the live site, a fresh clone doesn't have it and git can't restore it. If it's missing, ask for it. It also holds a second design with the same text (`cv-hairline.*`) and the previous main CV (`cv.*`); don't delete them.
+- `_cv/` is in git, so it's public on GitHub, but it isn't on the live site: GitHub Pages skips folders that start with `_`. Besides the main CV it holds two other designs with the same text, `cv-hairline.*` and `cv.*` (navy and purple); don't delete them.
 
 ## Legacy and unused files (from the old BootstrapMade "Personal" template)
 
@@ -44,7 +44,7 @@ Nothing in `index.html` links to these. Don't edit them as if they were live:
 - **Section numbers** are hardcoded in each `.section__eyebrow` ("01 — About" to "06 — Contact"; the hero has none). Renumber when adding or moving a section.
 - **Topbar height** is the `--topbar-h` token. The JS reads it with `parseInt`, so keep it a plain `px` value.
 - **CV path** is hardcoded in several links in `index.html` and twice in `main.js`. Copy the new PDF over the old one rather than renaming it.
-- **New job or skill**: update the Experience card, skill tiles, About copy and metadata in `index.html`, then the main CV, its Word copy and the Hairline version. If the site and a CV disagree on a fact, ask which is right.
+- **New job or skill**: update the Experience card, skill tiles, About copy and metadata in `index.html`, then the main CV, its Word copy and the two other designs in `_cv/`. If the site and a CV disagree on a fact, ask which is right.
 - **Headline**: the hero text and the CV headlines make the same points in the same order: testing (8+ years, 10+ overall), then automation, then AI tools. The years are also in the Experience intro and the description tags.
 - **Assistant Professor jobs**: written as technical mentoring, with the same sentences on the site and in the CVs.
 - **Role text**: the rotating roles are the `roles` array in `main.js`; the `#typed` span in `index.html` holds the first one as the initial text.
