@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<!--
+  The first CV design (navy and purple), with the text of the main CV, cv-unslop.html.
+
+  Print it to cv.pdf, from this folder:
+    ./html_to_pdf.sh cv.html
+
+  Keep it to two A4 pages. Each .page clips whatever doesn't fit, so check the bottom
+  of both pages after adding text. The fonts need internet access.
+  A tick marks what Antra uses at Rakuten India today.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Antra Mahadkar Patel – Senior SDET – CV</title>
+  <meta name="author" content="Antra Mahadkar Patel" />
+  <style>
+    /* Static files, not the variable fonts css2 serves: Chrome embeds variable fonts in
+       PDFs as Type 3 outlines, which some résumé parsers read badly. */
+    @font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 400; src: url(https://fonts.gstatic.com/s/intertight/v9/NGShv5HMAFg6IuGlBNMjxLsC66ZMtb8hyW62x0xCHx5QiK4.ttf); }
+    @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 400; src: url(https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mjDw-aWy5X.ttf); }
+    @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 600; src: url(https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mj0QiaWy5X.ttf); }
+    @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; src: url(https://fonts.gstatic.com/s/intertight/v9/NGSnv5HMAFg6IuGlBNMjxJEL2VmU3NS7Z2mj6AiaWy5X.ttf); }
+    @font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; src: url(https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4W61O4a0Fg.ttf); }
+    @font-face { font-family: "Outfit"; font-style: normal; font-weight: 600; src: url(https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4e6yO4a0Fg.ttf); }
+    @font-face { font-family: "Outfit"; font-style: normal; font-weight: 700; src: url(https://fonts.gstatic.com/s/outfit/v15/QGYyz_MVcBeNP4NjuGObqx1XmO1I4deyO4a0Fg.ttf); }
+    @page { size: A4; margin: 0; }
+    :root {
+      --navy: #001f60;
+      --ink: #002060;
+      --purple: #766bb3;
+      --lilac: #a9a0dc;
+      --plum: #7030a0;
+      --bracket: #4472c4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font: 400 8.7pt/1.4 "Inter Tight", "Segoe UI", system-ui, sans-serif; font-feature-settings: "calt" 0; color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    b, h3, h4, .where, small { word-spacing: .08em; letter-spacing: .01em; }
+    .nb { white-space: nowrap; }
+
+    /* Keep letter-spacing at .05em or less: wider gaps make PDF text extract as "EXP ERIENCE".
+       Main comes before the sidebar in the DOM, and nothing is absolutely positioned,
+       so résumé parsers and screen readers get the text in a sensible order. */
+    .page { display: grid; grid-template-columns: 65mm 1fr; width: 210mm; height: 297mm; overflow: hidden; break-after: page; }
+    .page:last-child { break-after: auto; }
+    main { grid-area: 1 / 2; padding: 13mm 7.5mm 0 14mm; }
+    /* Fixed boxes repeat on every printed page: this fills the sliver left when a printer's A4 is a hair taller than 297mm */
+    body::before { content: ""; position: fixed; z-index: -1; inset: 0 auto 0 0; width: 65mm; background: var(--navy); }
+    aside { grid-area: 1 / 1; padding: 0 5mm 0 12.5mm; background: var(--navy); color: #fff; }
+
+    h1, h2 { font-family: Outfit, "Inter Tight", sans-serif; }
+    h1 { line-height: 1.02; }
+    h1 .first { display: block; font-weight: 300; font-size: 31pt; letter-spacing: .05em; color: var(--purple); }
+    h1 .last { display: block; font-weight: 700; font-size: 27.5pt; letter-spacing: .05em; text-transform: uppercase; }
+    .role { margin-top: 2.5mm; font: 600 13pt/1.2 Outfit, "Inter Tight", sans-serif; color: var(--plum); }
+    .tagline { margin-top: 3mm; font-size: 9.8pt; line-height: 1.42; text-wrap: pretty; }
+    .tagline b { font-weight: 600; }
+    h2 { font-weight: 600; font-size: 14pt; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; color: var(--purple); }
+    aside h2 { font-size: 12.5pt; color: var(--lilac); }
+    .where { margin-top: .5mm; font-size: 9.2pt; font-weight: 600; }
+
+    /* Experience, framed by the template's two brackets */
+    .experience { margin-top: 6mm; }
+    .jobs {
+      margin: 2.5mm -4mm 0; padding: 3mm 4mm;
+      --line: linear-gradient(var(--bracket), var(--bracket));
+      background: var(--line) 0 0 / .3mm 100%, var(--line) 0 0 / 6mm .3mm, var(--line) 0 100% / 6mm .3mm,
+                  var(--line) 100% 0 / .3mm 100%, var(--line) 100% 0 / 6mm .3mm, var(--line) 100% 100% / 6mm .3mm;
+      background-repeat: no-repeat;
+    }
+    .job + .job { margin-top: 3mm; }
+    h3 { font-size: 9.2pt; font-weight: 700; line-height: 1.4; text-transform: uppercase; }
+    h3 span { font-weight: 400; }
+    .org { font-style: italic; }
+    .org + p { margin-top: 1mm; }
+
+    .duties { margin-top: 6mm; }
+    .bullets { margin-top: 2.5mm; }
+    .bullets li { text-indent: -5mm; }  /* bullets hang left of the headings, as in the Word template */
+    .bullets li + li { margin-top: .55mm; }
+    .bullets li::before { content: "▪"; display: inline-block; width: 5mm; text-indent: 0; }
+
+    /* Contact card */
+    .card {
+      width: 59mm; height: 101mm; margin: 12.5mm 0 0 -1mm; padding: 8mm 0 0 6.5mm;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 59 101'%3E%3Cpath fill='%23766bb3' d='M8 0H51a8 8 0 0 1 8 8V93a7.6 7.6 0 0 1-10 7.2L6 87.4A8.6 8.6 0 0 1 0 79.2V8A8 8 0 0 1 8 0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    }
+    .card img { display: block; width: 41mm; height: 41mm; margin-left: 2.5mm; border: .5mm solid #fff; border-radius: 6mm; }
+    .contact { margin-top: 5.5mm; font-size: 9.2pt; }
+    .contact li { display: flex; align-items: center; gap: 2.5mm; height: 7mm; white-space: nowrap; }
+    .contact svg { flex: none; width: 4.2mm; height: 4.2mm; }
+
+    .side { margin-top: 5.5mm; }
+    .side.first { margin-top: 6mm; }
+    .side h2 + * { margin-top: 1mm; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; }
+    .degree + .degree { margin-top: 1.5mm; }
+    .degree b { font-weight: 700; }
+    .degree i { display: block; }
+    .page-1 .job + .job { margin-top: 3.6mm; }
+    .page-1 .bullets li + li { margin-top: 1.1mm; }
+    .page-2 .side.first { margin-top: 13mm; }
+    .cert small { display: block; margin-top: 1mm; font-size: 7.6pt; }
+    .cert a { text-decoration: underline; text-underline-offset: .6mm; }
+    .job p, .bullets li { text-wrap: pretty; }  /* no single word on a last line */
+
+    /* Groups inside a role, and a second employer under the same heading */
+    h4 { margin-top: 1.8mm; font-size: 8.7pt; font-weight: 600; line-height: 1.4; color: var(--plum); }
+    h4 + .bullets { margin-top: .6mm; }
+    .where.next { margin-top: 3.2mm; }
+    .where.next + .bullets { margin-top: .6mm; }
+    .page-2 .duties, .page-2 .experience { margin-top: 5mm; }
+
+    /* The tick: in use at Rakuten India today */
+    .tick { width: 2.3mm; height: 2.35mm; margin-left: 1.3mm; fill: var(--lilac); }
+    .key { margin-top: 3.8mm; font-size: 7.8pt; color: var(--lilac); }
+    .key .tick { margin: 0 1.3mm 0 0; }
+    .page-1 .side { margin-top: 3.8mm; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ PAGE 1 ============ -->
+  <div class="page page-1">
+    <main>
+      <h1><span class="first">antra</span> <span class="last">Mahadkar Patel</span></h1>
+      <p class="role">Senior SDET I at Rakuten India</p>
+      <p class="tagline"><b>8+ years in software testing</b> and <b>10+ years of overall experience</b>. I test apps, APIs, ETL pipelines and migrations, and drive test strategy and mentoring. I also build automation in Playwright, Selenium and Appium, and use AI tools such as Claude Code and Cursor.</p>
+
+      <section class="experience">
+        <h2>Experience</h2>
+        <p class="where">Testing since 2018, technical mentor to B.Tech students before that</p>
+        <div class="jobs">
+          <article class="job">
+            <h3>Senior SDET I <span>– Jul. 2025 – Present</span></h3>
+            <p class="org">Rakuten India – Bengaluru, India</p>
+            <p>Test automation for <span class="nb">business-critical</span> enterprise modules at Rakuten Japan, plus ETL, batch and migration testing.</p>
+          </article>
+          <article class="job">
+            <h3>SDET I &amp; QA Engineer II <span>– Apr. 2023 – Jul. 2025</span></h3>
+            <h3>QA Engineer I <span>– Oct. 2019 – Mar. 2023</span></h3>
+            <p class="org">The Porter – Bengaluru, India</p>
+            <p>An app for customers, partner drivers and their owners. Functional, integration, smoke, system, regression, sanity and UI testing, with compatibility across Android, iOS and desktop.</p>
+          </article>
+          <article class="job">
+            <h3>Test Engineer <span>– Dec. 2018 – Oct. 2019</span></h3>
+            <p class="org">CIP Technologies Pvt. Ltd. – Bengaluru, India</p>
+            <p>A <span class="nb">medium-size</span> B2B application that keeps customer details organized. Functional, integration, smoke and system testing, with app compatibility across Android versions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="duties">
+        <h2>Current roles and responsibilities</h2>
+        <p class="where">Rakuten India – Senior SDET I</p>
+        <h4>Automation</h4>
+        <ul class="bullets">
+          <li>Own and architect scalable Playwright <span class="nb">end-to-end</span> frameworks for multiple <span class="nb">business-critical</span> enterprise modules at Rakuten Japan</li>
+          <li>Use advanced Playwright features (Test Runner, Fixtures, Tracing, <span class="nb">Cross-Browser</span>) to keep suites reliable and debuggable</li>
+          <li>Write maintainable automation in <span class="nb">JavaScript / TypeScript</span>, with clean coding and modular design</li>
+          <li>Apply POM and <span class="nb">data-driven</span> testing patterns for long-term framework scalability</li>
+        </ul>
+        <h4>Strategy and delivery</h4>
+        <ul class="bullets">
+          <li>Drive test strategy, automation planning and framework design for high coverage, stability and faster regression cycles</li>
+          <li>Integrate automation into CI/CD pipelines for continuous quality validation and early defect detection</li>
+          <li>Collaborate <span class="nb">cross-functionally</span> and mentor junior engineers on QA best practices</li>
+        </ul>
+        <h4>Data</h4>
+        <ul class="bullets">
+          <li>Built a CSV comparator tool that handles very large, complex datasets</li>
+          <li>Test ETL pipelines and batch jobs, including hands-on manual validation</li>
+          <li>Run migration testing for GCP and MongoDB</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside>
+      <div class="card">
+        <img src="photo.jpg" alt="Antra Mahadkar Patel" />
+        <ul class="contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Bengaluru, India</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+918866571771">+91 8866571771</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:annumahadkar@gmail.com">annumahadkar@gmail.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><a href="https://annumahadkar.github.io/">annumahadkar.github.io</a></li>
+        </ul>
+      </div>
+
+      <section class="side first">
+        <h2>Education</h2>
+        <p class="degree"><b>M.Tech CSE</b> – 2013 – 2015 <i>GTU – Ahmedabad, India [8.27/10]</i></p>
+        <p class="degree"><b>B.Tech CSE</b> – 2008 – 2012 <i>GTU – Ahmedabad, India [7.09/10]</i></p>
+      </section>
+      <section class="side">
+        <h2>Tool utilities</h2>
+        <ul class="two">
+          <li>Playwright<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>Selenium<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>Postman<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>Bruno<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>Appium</li><li>REST Assured</li>
+          <li>TestRail</li><li>XPath / CSS</li>
+          <li>Jenkins</li><li>Linux<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>Kibana<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>Grafana<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>Jira</li><li>ClickUp</li>
+          <li>Slack</li><li>VS Code<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>Aginity Pro</li><li>DBeaver</li>
+          <li>Appsmith</li><li>LastPass<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+        </ul>
+      </section>
+      <section class="side">
+        <h2>Programming</h2>
+        <ul class="two">
+          <li>Java<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>JavaScript<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>TypeScript<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>Bash / Shell<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>HTML</li><li>CSS</li>
+          <li>C</li>
+        </ul>
+      </section>
+      <section class="side">
+        <h2>Databases</h2>
+        <ul class="two">
+          <li>SQL</li><li>ClickHouse<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>BigQuery<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>MariaDB<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+          <li>MongoDB<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li>
+        </ul>
+      </section>
+      <section class="side">
+        <h2>AI tools</h2>
+        <ul class="two"><li>Claude Code<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li><li>Cursor<svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg></li></ul>
+      </section>
+      <section class="side">
+        <h2>Familiar with</h2>
+        <ul class="two"><li>Azkaban</li><li>Airflow</li><li>MySQL</li></ul>
+      </section>
+      <p class="key"><svg class="tick" viewBox="0 0 8.8 9" aria-hidden="true"><path d="M.2 4.35C1.05 4.9 1.85 5.85 2.5 7.05 3.75 4.3 5.7 1.95 8.6.1 6.35 2.35 4.55 5.05 3.3 8.35 3.1 8.9 2.3 8.9 2.1 8.35 1.6 7 .95 5.85-.05 5Z"/></svg>In use at Rakuten India today</p>
+    </aside>
+  </div>
+
+  <!-- ============ PAGE 2 ============ -->
+  <div class="page page-2">
+    <main>
+      <section>
+        <h2>What I test, and how</h2>
+        <ul class="bullets">
+          <li><b>Automation:</b> Playwright <span class="nb">end-to-end</span> suites in <span class="nb">JavaScript / TypeScript</span>, on POM and <span class="nb">data-driven</span> patterns. Selenium WebDriver, Grid and IDE. Core Java for automation and programming challenges.</li>
+          <li><b>Data:</b> ETL, batch and manual testing, plus GCP and MongoDB migration testing. SQL grouping, subqueries, functions and joins.</li>
+          <li><b>Functional:</b> Black box testing across front end and back end: regression, negative, UI and compatibility. Specialized in Android applications.</li>
+          <li><b>Planning:</b> Test strategies and coverage, test plans, test cases and processes, test case design techniques, functional requirements, documentation and reports.</li>
+          <li><b>Teamwork:</b> Collaborative and committed to <span class="nb">high-quality</span> products, with a talent for finding where software departs from its requirement specifications.</li>
+          <li><b>Process:</b> Scrum and Agile, SDLC and STLC, the defect lifecycle and defect tracking tools.</li>
+          <li><b>AI-assisted:</b> Working with Claude Code and Cursor.</li>
+        </ul>
+      </section>
+
+      <section class="duties">
+        <h2>Previous roles and responsibilities</h2>
+        <p class="where">The Porter – SDET I &amp; QA Engineer II, QA Engineer I</p>
+        <h4>Testing</h4>
+        <ul class="bullets">
+          <li>Built and maintained automation frameworks in Java, Selenium and Appium for web and mobile, widening coverage and cutting manual effort</li>
+          <li>Tested APIs with REST Assured against functional and performance requirements</li>
+          <li>Turned PRDs and system functionality into test cases, kept detailed bug reports, and maintained the test catalogs for regression and sanity testing</li>
+        </ul>
+        <h4>Reviews and defects</h4>
+        <ul class="bullets">
+          <li>Reviewed test cases and testing processes for accuracy and effectiveness, and validated product functionality and quality by hand</li>
+          <li>Resolved legacy bugs with PMs, EMs and developers, with complete documentation</li>
+          <li>Collected, analyzed and documented product issues and feedback from City teams, Customer Care and Play Store reviews, and worked with QA to fix them within a healthy TAT</li>
+        </ul>
+        <h4>Team and product</h4>
+        <ul class="bullets">
+          <li>Took concerns, feedback and suggested fixes to meetings with the TL, business and product teams, and reviewed SLAs with the EM</li>
+          <li>Guided the QA team through issues, trained new members, shared best practices, and helped hire and onboard for QA Support</li>
+          <li>Presented released products and features to business teams and other stakeholders</li>
+          <li>Suggested product improvements and supported small projects and tasks like activating coupons</li>
+        </ul>
+        <p class="where next">CIP Technologies – Test Engineer</p>
+        <ul class="bullets">
+          <li>Introduced automated tools that cut testing time by about 30%</li>
+          <li>Tested websites for clients such as Myntra, APIs with Postman, and mobile apps on Android and iOS</li>
+        </ul>
+      </section>
+
+      <section class="experience">
+        <h2>Earlier experience</h2>
+        <div class="jobs">
+          <article class="job">
+            <h3>Assistant Professor <span>– Jan. 2018 – Dec. 2018</span></h3>
+            <p class="org">MVJ College of Engineering – Bengaluru, India</p>
+            <p>Mentored engineering students in Java, SQL and JavaScript through lectures and hands-on labs. Explained technical topics in clear steps, a skill still used today to mentor junior engineers.</p>
+          </article>
+          <article class="job">
+            <h3>Assistant Professor <span>– Aug. 2012 – Mar. 2017</span></h3>
+            <p class="org">Parul University – Vadodara, India</p>
+            <p>Mentored B.Tech students in C, SQL, DBMS, operating systems, computer networks and web development (HTML5, CSS, JavaScript, jQuery, WordPress). Guided multiple B.Tech projects, ran computer science labs and had students build websites.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="side first">
+        <h2>Languages</h2>
+        <ul class="two"><li>English</li><li>Hindi</li><li>Marathi</li><li>Gujarati</li></ul>
+      </section>
+      <section class="side cert">
+        <h2>Certified</h2>
+        <p><a href="https://success.simplilearn.com/d929ece1-0f32-4cc2-b4e6-20e2a8d45dd1">Automation Testing Masters Program</a><br />SimpliLearn <small>ID: 101839215</small></p>
+      </section>
+    </aside>
+  </div>
+
+</body>
+</html>
